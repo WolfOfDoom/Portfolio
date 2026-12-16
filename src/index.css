@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+:root {
+  --bg: #07070a;
+  --accent: #ff2a2a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Marco animado estilo Cyber de tu portafolio original */
+@keyframes rotate-light {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.cyber-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 42, 42, 0.15);
+}
+
+.cyber-frame::before {
+  content: '';
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  background: conic-gradient(transparent, transparent, transparent, var(--accent));
+  animation: rotate-light 4s linear infinite;
+}
+
+.cyber-frame-inner {
+  position: relative;
+  z-index: 2;
+  margin: 4px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg);
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+}
