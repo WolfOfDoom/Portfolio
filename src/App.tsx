@@ -2,12 +2,15 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button, Card, Chip } from "@heroui/react";
 import {
+  Check,
   Clock,
+  Copy,
   Cpu,
   ExternalLink,
   FolderGit2,
   GitBranch,
   Languages,
+  Mail,
   MapPin,
   Maximize2,
   Server,
@@ -51,6 +54,8 @@ interface LatestRepo {
   pushed_at: string;
   topics?: string[];
 }
+
+const CONTACT_EMAIL = "contacto@jahircrz.space";
 
 function Github({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -202,19 +207,18 @@ const INFRASTRUCTURE_PILLARS: InfraItem[] = [
     id: "zero-trust-net",
     icon: "shield",
     title: {
-      es: "Redes Zero-Trust, Túneles Cifrados y Streaming Remoto",
-      en: "Zero-Trust Networking, Encrypted Tunnels & Remote Streaming",
+      es: "Redes Zero-Trust y Acceso Remoto",
+      en: "Zero-Trust Networking & Remote Access",
     },
     description: {
-      es: "Interconexión privada multi-dispositivo sobre Tailscale (WireGuard) sin exposición de puertos en el router, implementando cifrado HTTPS interno mediante Tailscale Serve para proteger servicios sensibles como el gestor de contraseñas. Incluye despliegue de redes superpuestas con ZeroTier y túneles Outline VPN (Shadowsocks) sobre puerto 443 para atravesar redes con CGNAT y filtrado DPI, habilitando acceso remoto de baja latencia al escritorio mediante Sunshine y Moonlight.",
-      en: "Private multi-device mesh networking over Tailscale (WireGuard) with zero router port exposure, enforcing internal HTTPS encryption via Tailscale Serve to protect sensitive services like the password manager. Includes ZeroTier overlay networks and Outline VPN (Shadowsocks) tunnels over port 443 to bypass CGNAT and DPI filtering, enabling ultra-low latency remote desktop streaming through Sunshine and Moonlight.",
+      es: "Interconexión privada multi-dispositivo sobre Tailscale (WireGuard) sin exposición de puertos en el router, implementando cifrado HTTPS interno mediante Tailscale Serve para proteger servicios sensibles como el gestor de contraseñas. Incluye pruebas con redes superpuestas en ZeroTier para atravesar redes con CGNAT y acceso remoto de baja latencia al escritorio mediante Sunshine y Moonlight.",
+      en: "Private multi-device mesh networking over Tailscale (WireGuard) with zero router port exposure, enforcing internal HTTPS encryption via Tailscale Serve to protect sensitive services like the password manager. Includes ZeroTier overlay networking for CGNAT traversal and ultra-low latency remote desktop streaming through Sunshine and Moonlight.",
     },
     tags: [
       "Tailscale / WireGuard",
       "Tailscale Serve (HTTPS)",
       "ZeroTier",
-      "Outline VPN (443)",
-      "CGNAT / DPI Bypass",
+      "CGNAT Traversal",
       "Sunshine & Moonlight",
     ],
   },
@@ -267,7 +271,7 @@ const WEB_PROJECTS: Project[] = [
   {
     id: "saiko-fulbito",
     title: "Saiko Fulbito",
-    image: "https://files.catbox.moe/py7c6s.png",
+    image: "/screenshots/saiko-fulbito.png",
     description: {
       es: "Plataforma temática para streaming principalmente de deportes.",
       en: "Themed platform primarily for streaming sports.",
@@ -279,7 +283,7 @@ const WEB_PROJECTS: Project[] = [
   {
     id: "yonebayashi",
     title: "Yonebayashi",
-    image: "https://files.catbox.moe/jvlbft.png",
+    image: "/screenshots/yonebayashi.png",
     description: {
       es: "Website de bot de Discord.",
       en: "Website for a Discord bot.",
@@ -291,7 +295,7 @@ const WEB_PROJECTS: Project[] = [
   {
     id: "everclean",
     title: "EverClean",
-    image: "https://files.catbox.moe/pm0pa2.png",
+    image: "/screenshots/everclean.png",
     description: {
       es: "Sitio web que simula una zapatería.",
       en: "Shoe store website simulator.",
@@ -306,7 +310,8 @@ const COPY = {
   es: {
     navInfra: "Infraestructura",
     navWeb: "Proyectos Web",
-    bio: "Especializado en construir interfaces web rápidas, responsivas y con un toque único, complementado con administración de servidores Linux, redes Zero-Trust y desarrollo nativo en Rust.",
+    navContact: "Contáctame",
+    bio: "Especializado en construir interfaces web rápidas, responsivas y con un toque único, complementado con administración de servidores Linux, redes Zero-Trust y desarrollo de software.",
     viewGithub: "GitHub",
     exploreInfra: "Ver Infraestructura",
     latestKicker: "GITHUB",
@@ -319,7 +324,7 @@ const COPY = {
     diagramBtn: "Ver diagrama de arquitectura",
     diagramTitle: "Arquitectura Homelab y Redes",
     systemsKicker: "SISTEMAS & AUDIO EN TIEMPO REAL",
-    systemsHeading: "DESARROLLO NATIVO EN RUST",
+    systemsHeading: "DESARROLLO DE SOFTWARE",
     repoBtn: "Ver Repositorio",
     webKicker: "FRONTEND & UI",
     webHeading: "PROYECTOS WEB",
@@ -327,12 +332,20 @@ const COPY = {
     codeBtn: "Código",
     demoBtn: "Demo en vivo",
     zoomHint: "Ampliar captura",
+    contactKicker: "CONTACTO",
+    contactHeading: "¿Trabajamos juntos?",
+    contactSub:
+      "Disponible para proyectos web, administración de servidores Linux o colaboraciones técnicas. Escríbeme y revisamos los detalles.",
+    contactSendBtn: "Enviar correo",
+    contactCopyLabel: "Copiar correo",
+    contactCopiedLabel: "¡Copiado!",
     footerTagline: "Construido con React, TypeScript y HeroUI.",
   },
   en: {
     navInfra: "Infrastructure",
     navWeb: "Web Projects",
-    bio: "Specialized in building fast, responsive web interfaces with a unique touch, backed by Linux server administration, Zero-Trust networking, and native Rust development.",
+    navContact: "Contact",
+    bio: "Specialized in building fast, responsive web interfaces with a unique touch, backed by Linux server administration, Zero-Trust networking, and software development.",
     viewGithub: "GitHub",
     exploreInfra: "Explore Infrastructure",
     latestKicker: "GITHUB",
@@ -345,7 +358,7 @@ const COPY = {
     diagramBtn: "View architecture diagram",
     diagramTitle: "Homelab & Network Architecture",
     systemsKicker: "SYSTEMS & REAL-TIME AUDIO",
-    systemsHeading: "NATIVE RUST DEVELOPMENT",
+    systemsHeading: "SOFTWARE DEVELOPMENT",
     repoBtn: "View Repository",
     webKicker: "FRONTEND & UI",
     webHeading: "WEB PROJECTS",
@@ -353,6 +366,13 @@ const COPY = {
     codeBtn: "Code",
     demoBtn: "Live Demo",
     zoomHint: "Expand screenshot",
+    contactKicker: "CONTACT",
+    contactHeading: "Let's work together?",
+    contactSub:
+      "Available for web projects, Linux server administration, or technical collaborations. Reach out and let's talk details.",
+    contactSendBtn: "Send email",
+    contactCopyLabel: "Copy email",
+    contactCopiedLabel: "Copied!",
     footerTagline: "Built with React, TypeScript & HeroUI.",
   },
 } as const;
@@ -361,6 +381,7 @@ export function App() {
   const [lang, setLang] = useState<Lang>("es");
   const [zoomedImage, setZoomedImage] = useState<{ src: string; title: string } | null>(null);
   const [latestRepo, setLatestRepo] = useState<LatestRepo>(FALLBACK_REPO);
+  const [copied, setCopied] = useState(false);
 
   const t = COPY[lang];
 
@@ -396,6 +417,16 @@ export function App() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback silencioso si el navegador bloquea clipboard
+    }
+  };
 
   const formatDate = (isoDate: string) => {
     try {
@@ -460,6 +491,14 @@ export function App() {
               {t.navWeb}
             </a>
 
+            <a
+              href="#contact"
+              className="hidden items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/85 transition-colors hover:text-[#ff2a2a] sm:inline-flex"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#ff2a2a]" />
+              {t.navContact}
+            </a>
+
             <div className="hidden h-4 w-px bg-white/10 sm:block" />
 
             <a
@@ -485,7 +524,7 @@ export function App() {
         </div>
 
         {/* Enlaces en móvil sin contenedor */}
-        <div className="flex items-center justify-center gap-7 border-t border-white/[0.05] px-4 py-2 sm:hidden">
+        <div className="flex items-center justify-center gap-5 border-t border-white/[0.05] px-4 py-2 sm:hidden">
           <a
             href="#infrastructure"
             className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/85 hover:text-[#ff2a2a]"
@@ -499,6 +538,13 @@ export function App() {
           >
             <FolderGit2 className="h-3 w-3 text-[#ff2a2a]" />
             {t.navWeb}
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/85 hover:text-[#ff2a2a]"
+          >
+            <Mail className="h-3 w-3 text-[#ff2a2a]" />
+            {t.navContact}
           </a>
         </div>
       </header>
@@ -946,6 +992,62 @@ export function App() {
               </Reveal>
             ))}
           </div>
+        </section>
+
+        {/* Sección 4: Contáctame */}
+        <section
+          id="contact"
+          className="scroll-mt-24 border-t border-white/[0.06] py-16"
+        >
+          <Reveal>
+            <Card className="group border border-white/[0.08] bg-[#0c0c12]/95 p-8 text-center transition-all duration-300 hover:border-[#ff2a2a]/60 hover:shadow-[0_14px_40px_rgba(255,42,42,0.12)] sm:p-10">
+              <div className="mx-auto flex max-w-xl flex-col items-center">
+                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#ff2a2a]">
+                  <Mail className="h-4 w-4" />
+                  <span>{t.contactKicker}</span>
+                </div>
+
+                <h2 className="mt-2 text-2xl font-extrabold tracking-wide text-white sm:text-4xl">
+                  {t.contactHeading}
+                </h2>
+
+                <p className="mt-4 text-sm leading-relaxed text-white/65 sm:text-base">
+                  {t.contactSub}
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                  <a href={`mailto:${CONTACT_EMAIL}`}>
+                    <Button
+                      size="lg"
+                      className="bg-[#ff2a2a] px-6 font-semibold text-white shadow-[0_0_25px_rgba(255,42,42,0.3)] transition-all hover:bg-[#e02020] hover:shadow-[0_0_32px_rgba(255,42,42,0.5)]"
+                    >
+                      <Mail className="h-4 w-4" />
+                      {t.contactSendBtn}
+                    </Button>
+                  </a>
+
+                  <Button
+                    isIconOnly
+                    size="lg"
+                    variant="secondary"
+                    onPress={handleCopyEmail}
+                    aria-label={copied ? t.contactCopiedLabel : t.contactCopyLabel}
+                    className="border border-white/10 bg-white/[0.04] text-white hover:border-white/25 hover:bg-white/[0.08]"
+                  >
+                    {copied ? (
+                      <Check className="h-4 w-4 text-emerald-400" />
+                    ) : (
+                      <Copy className="h-4 w-4 text-[#ff2a2a]" />
+                    )}
+                  </Button>
+                </div>
+
+                <span className="mt-5 font-mono text-xs text-white/40">
+                  {CONTACT_EMAIL}
+                </span>
+              </div>
+            </Card>
+          </Reveal>
         </section>
       </main>
 

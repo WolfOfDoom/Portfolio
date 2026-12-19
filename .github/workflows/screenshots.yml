@@ -1,0 +1,38 @@
+name: Update Portfolio Screenshots
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Cada lunes a las 6:00 AM UTC
+  workflow_dispatch:    # También te deja darle "Run workflow" manual
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install chromium
+
+      - name: Take screenshots
+        run: node .github/scripts/capture.mjs
+
+      - name: Commit & push updated screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/screenshots/*.png
+          git diff --cached --quiet || git commit -m "chore: update project screenshots"
+          git push
