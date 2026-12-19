@@ -289,8 +289,8 @@ const WEB_PROJECTS: Project[] = [
       en: "Website for a Discord bot.",
     },
     tags: ["Web Design", "Discord Bot", "Frontend"],
-    github: "https://github.com/WolfOfDoom/BlogDeSaiko/tree/main/Yonebayashi",
-    demo: "https://wolfofdoom.github.io/BlogDeSaiko/Yonebayashi/Yonebayashi.html",
+    github: "https://github.com/WolfOfDoom/Yonebayashi",
+    demo: "https://wolfofdoom.github.io/Yonebayashi/",
   },
   {
     id: "everclean",

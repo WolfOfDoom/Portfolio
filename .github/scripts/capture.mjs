@@ -8,7 +8,7 @@ const SITES = [
   },
   {
     name: "yonebayashi",
-    url: "https://wolfofdoom.github.io/BlogDeSaiko/Yonebayashi/Yonebayashi.html",
+    url: "https://wolfofdoom.github.io/Yonebayashi/",
   },
   {
     name: "everclean",
