@@ -15,6 +15,7 @@ import {
   Maximize2,
   Server,
   ShieldCheck,
+  Smartphone,
   Star,
   TerminalSquare,
   X,
@@ -267,6 +268,28 @@ const RUSTTS_PROJECT: Project = {
   github: "https://github.com/WolfOfDoom/RusTTS-discord",
 };
 
+const SAMBARA_PROJECT: Project = {
+  id: "sambara",
+  title: "Sambara",
+  subtitle: {
+    es: "Cliente Android Nativo para Galería SMB en WannaCry",
+    en: "Native Android SMB Photo Gallery Client for WannaCry",
+  },
+  description: {
+    es: "Aplicación nativa de Android desarrollada en Kotlin con Jetpack Compose y Material 3 (minSdk 26, targetSdk 35). Se conecta por red local/VPN mediante SMB (smbj 0.14.0) para leer y explorar fotos almacenadas en el NAS WannaCry de forma asíncrona con Kotlin Coroutines. Compilada con Gradle y JDK 21 en Arch Linux.",
+    en: "Native Android application built in Kotlin with Jetpack Compose and Material 3 (minSdk 26, targetSdk 35). Connects over LAN/VPN via SMB (smbj 0.14.0) to browse and read photos stored on the WannaCry NAS asynchronously using Kotlin Coroutines. Built with Gradle and JDK 21 on Arch Linux.",
+  },
+  tags: [
+    "Kotlin",
+    "Jetpack Compose",
+    "Material 3",
+    "SMB (smbj)",
+    "Coroutines",
+    "Android • Gradle",
+  ],
+  github: "https://github.com/WolfOfDoom/Sambara",
+};
+
 const WEB_PROJECTS: Project[] = [
   {
     id: "saiko-fulbito",
@@ -323,8 +346,9 @@ const COPY = {
     infraSub: "Servidores self-hosted, redes privadas cifradas y diagnóstico a bajo nivel.",
     diagramBtn: "Ver diagrama de arquitectura",
     diagramTitle: "Arquitectura Homelab y Redes",
-    systemsKicker: "SISTEMAS & AUDIO EN TIEMPO REAL",
+    systemsKicker: "SISTEMAS & MOBILE",
     systemsHeading: "DESARROLLO DE SOFTWARE",
+    mobileKicker: "ANDROID APP",
     repoBtn: "Ver Repositorio",
     webKicker: "FRONTEND & UI",
     webHeading: "PROYECTOS WEB",
@@ -357,8 +381,9 @@ const COPY = {
     infraSub: "Self-hosted servers, encrypted overlay networks, and low-level diagnostics.",
     diagramBtn: "View architecture diagram",
     diagramTitle: "Homelab & Network Architecture",
-    systemsKicker: "SYSTEMS & REAL-TIME AUDIO",
+    systemsKicker: "SYSTEMS & MOBILE",
     systemsHeading: "SOFTWARE DEVELOPMENT",
+    mobileKicker: "ANDROID APP",
     repoBtn: "View Repository",
     webKicker: "FRONTEND & UI",
     webHeading: "WEB PROJECTS",
@@ -523,27 +548,27 @@ export function App() {
           </nav>
         </div>
 
-        {/* Enlaces en móvil sin contenedor */}
-        <div className="flex items-center justify-center gap-5 border-t border-white/[0.05] px-4 py-2 sm:hidden">
+        {/* Enlaces en móvil sin contenedor y en una sola línea */}
+        <div className="flex items-center justify-between gap-2 border-t border-white/[0.05] px-4 py-2.5 sm:hidden">
           <a
             href="#infrastructure"
-            className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/85 hover:text-[#ff2a2a]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-bold uppercase tracking-wide text-white/85 hover:text-[#ff2a2a]"
           >
-            <Server className="h-3 w-3 text-[#ff2a2a]" />
+            <Server className="h-3 w-3 shrink-0 text-[#ff2a2a]" />
             {t.navInfra}
           </a>
           <a
             href="#web-projects"
-            className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/85 hover:text-[#ff2a2a]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-bold uppercase tracking-wide text-white/85 hover:text-[#ff2a2a]"
           >
-            <FolderGit2 className="h-3 w-3 text-[#ff2a2a]" />
+            <FolderGit2 className="h-3 w-3 shrink-0 text-[#ff2a2a]" />
             {t.navWeb}
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/85 hover:text-[#ff2a2a]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-bold uppercase tracking-wide text-white/85 hover:text-[#ff2a2a]"
           >
-            <Mail className="h-3 w-3 text-[#ff2a2a]" />
+            <Mail className="h-3 w-3 shrink-0 text-[#ff2a2a]" />
             {t.navContact}
           </a>
         </div>
@@ -623,7 +648,7 @@ export function App() {
           </Reveal>
         </section>
 
-        {/* Proyecto Más Reciente (Tarjeta grande HeroUI + estilo // Rust) */}
+        {/* Proyecto Más Reciente */}
         <section className="border-t border-white/[0.06] py-12">
           <Reveal>
             <div className="mb-6">
@@ -784,7 +809,7 @@ export function App() {
           </div>
         </section>
 
-        {/* Sección 2: RusTTS con captura grande y centrada */}
+        {/* Sección 2: Desarrollo de Software (RusTTS + Sambara) */}
         <section
           id="rustts"
           className="scroll-mt-24 border-t border-white/[0.06] py-16"
@@ -800,27 +825,116 @@ export function App() {
               </h2>
             </div>
 
-            <Card className="group overflow-hidden border border-white/[0.08] bg-[#0c0c12]/95 transition-all duration-300 hover:border-[#ff2a2a]/60 hover:shadow-[0_14px_40px_rgba(255,42,42,0.12)]">
-              <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
-                  <div>
+            <div className="space-y-6">
+              {/* RusTTS */}
+              <Card className="group overflow-hidden border border-white/[0.08] bg-[#0c0c12]/95 transition-all duration-300 hover:border-[#ff2a2a]/60 hover:shadow-[0_14px_40px_rgba(255,42,42,0.12)]">
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+                    <div>
+                      <h3 className="text-2xl font-extrabold text-white transition-colors group-hover:text-[#ff2a2a]">
+                        {RUSTTS_PROJECT.title}
+                      </h3>
+                      {RUSTTS_PROJECT.subtitle && (
+                        <p className="mt-1 text-sm font-semibold text-white/80">
+                          {RUSTTS_PROJECT.subtitle[lang]}
+                        </p>
+                      )}
+
+                      <p className="mt-4 text-sm leading-relaxed text-white/65">
+                        {RUSTTS_PROJECT.description[lang]}
+                      </p>
+                    </div>
+
+                    <div className="mt-6">
+                      <div className="mb-5 flex flex-wrap gap-1.5">
+                        {RUSTTS_PROJECT.tags.map((tag) => (
+                          <Chip
+                            key={tag}
+                            size="sm"
+                            variant="soft"
+                            className="border border-white/[0.08] bg-white/[0.03] text-[11px] font-medium text-white/75"
+                          >
+                            {tag}
+                          </Chip>
+                        ))}
+                      </div>
+
+                      <a
+                        href={RUSTTS_PROJECT.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-block"
+                      >
+                        <Button
+                          size="sm"
+                          className="bg-[#ff2a2a] px-4 font-semibold text-white shadow-[0_0_20px_rgba(255,42,42,0.25)] transition-all hover:bg-[#e02020] hover:shadow-[0_0_28px_rgba(255,42,42,0.45)]"
+                        >
+                          <Github className="h-4 w-4" />
+                          {t.repoBtn}
+                        </Button>
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Captura real del servicio systemd */}
+                  <div className="flex flex-col justify-center gap-3 border-t border-white/[0.06] bg-[#050507] p-5 sm:p-6 lg:col-span-7 lg:border-t-0 lg:border-l">
+                    <div className="flex items-center justify-between font-mono text-xs text-white/60">
+                      <span>saiko@WannaCry:~$ systemctl status rustts.service</span>
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-400">
+                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                        11.3M RAM
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomedImage({
+                          src: "/rustts-status.png",
+                          title: "RusTTS — systemctl status rustts.service (WannaCry)",
+                        })
+                      }
+                      className="group/img relative w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-black focus:outline-none"
+                      aria-label={t.zoomHint}
+                    >
+                      <img
+                        src="/rustts-status.png"
+                        alt="systemctl status rustts.service mostrando 11.3M de RAM"
+                        className="h-auto w-full object-contain transition-transform duration-300 group-hover/img:scale-[1.015]"
+                      />
+                      <div className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/85 px-2.5 py-1 text-xs font-medium text-white/90 opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/img:opacity-100">
+                        <Maximize2 className="h-3.5 w-3.5 text-[#ff2a2a]" />
+                        {t.zoomHint}
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Sambara (Android App) */}
+              <Card className="group border border-white/[0.08] bg-[#0c0c12]/95 p-6 sm:p-8 transition-all duration-300 hover:border-[#ff2a2a]/60 hover:shadow-[0_14px_40px_rgba(255,42,42,0.12)]">
+                <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+                  <div className="max-w-2xl">
+                    <div className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#ff2a2a]">
+                      <Smartphone className="h-4 w-4" />
+                      <span>{t.mobileKicker}</span>
+                    </div>
+
                     <h3 className="text-2xl font-extrabold text-white transition-colors group-hover:text-[#ff2a2a]">
-                      {RUSTTS_PROJECT.title}
+                      {SAMBARA_PROJECT.title}
                     </h3>
-                    {RUSTTS_PROJECT.subtitle && (
+                    {SAMBARA_PROJECT.subtitle && (
                       <p className="mt-1 text-sm font-semibold text-white/80">
-                        {RUSTTS_PROJECT.subtitle[lang]}
+                        {SAMBARA_PROJECT.subtitle[lang]}
                       </p>
                     )}
 
-                    <p className="mt-4 text-sm leading-relaxed text-white/65">
-                      {RUSTTS_PROJECT.description[lang]}
+                    <p className="mt-3 text-sm leading-relaxed text-white/65">
+                      {SAMBARA_PROJECT.description[lang]}
                     </p>
-                  </div>
 
-                  <div className="mt-6">
-                    <div className="mb-5 flex flex-wrap gap-1.5">
-                      {RUSTTS_PROJECT.tags.map((tag) => (
+                    <div className="mt-5 flex flex-wrap gap-1.5">
+                      {SAMBARA_PROJECT.tags.map((tag) => (
                         <Chip
                           key={tag}
                           size="sm"
@@ -831,12 +945,13 @@ export function App() {
                         </Chip>
                       ))}
                     </div>
+                  </div>
 
+                  <div className="shrink-0">
                     <a
-                      href={RUSTTS_PROJECT.github}
+                      href={SAMBARA_PROJECT.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-block"
                     >
                       <Button
                         size="sm"
@@ -848,41 +963,8 @@ export function App() {
                     </a>
                   </div>
                 </div>
-
-                {/* Captura real del servicio systemd grande y bien encuadrada */}
-                <div className="flex flex-col justify-center gap-3 border-t border-white/[0.06] bg-[#050507] p-5 sm:p-6 lg:col-span-7 lg:border-t-0 lg:border-l">
-                  <div className="flex items-center justify-between font-mono text-xs text-white/60">
-                    <span>saiko@WannaCry:~$ systemctl status rustts.service</span>
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-400">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                      11.3M RAM
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setZoomedImage({
-                        src: "/rustts-status.png",
-                        title: "RusTTS — systemctl status rustts.service (WannaCry)",
-                      })
-                    }
-                    className="group/img relative w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-black focus:outline-none"
-                    aria-label={t.zoomHint}
-                  >
-                    <img
-                      src="/rustts-status.png"
-                      alt="systemctl status rustts.service mostrando 11.3M de RAM"
-                      className="h-auto w-full object-contain transition-transform duration-300 group-hover/img:scale-[1.015]"
-                    />
-                    <div className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/85 px-2.5 py-1 text-xs font-medium text-white/90 opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/img:opacity-100">
-                      <Maximize2 className="h-3.5 w-3.5 text-[#ff2a2a]" />
-                      {t.zoomHint}
-                    </div>
-                  </button>
-                </div>
-              </div>
-            </Card>
+              </Card>
+            </div>
           </Reveal>
         </section>
 
