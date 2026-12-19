@@ -297,12 +297,12 @@ const WEB_PROJECTS: Project[] = [
     title: "EverClean",
     image: "/screenshots/everclean.png",
     description: {
-      es: "Sitio web que simula una zapatería.",
-      en: "Shoe store website simulator.",
+      es: "Aplicación e-commerce full-stack para una zapatería.",
+      en: "Full-stack e-commerce web application for a shoe store.",
     },
-    tags: ["E-Commerce UI", "Responsive", "JavaScript"],
-    github: "https://github.com/WolfOfDoom/EverClean3",
-    demo: "https://wolfofdoom.github.io/EverClean3/",
+    tags: ["Full-Stack", "E-Commerce", "Vercel"],
+    github: "https://github.com/WolfOfDoom/EverCleanFullStack",
+    demo: "https://evercleanfullstack.vercel.app",
   },
 ];
 

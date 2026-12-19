@@ -12,7 +12,7 @@ const SITES = [
   },
   {
     name: "everclean",
-    url: "https://wolfofdoom.github.io/EverClean3/",
+    url: "https://evercleanfullstack.vercel.app",
   },
 ];
 
